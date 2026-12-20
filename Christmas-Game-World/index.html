@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Christmas Game World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="christmas">
+<div id="snow" aria-hidden="true"></div>
+<div class="lights" aria-hidden="true"></div>
+
+<!-- Welcome screen: first visit asks for a name, later visits show a greeting -->
+<div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+  <div class="w-sky" aria-hidden="true"><span>🎄</span><span>🎁</span><span>⭐</span><span>🔔</span><span>❄️</span><span>🎁</span><span>🎄</span></div>
+  <div class="w-card">
+    <div class="w-icon" id="welcomeIcon" aria-hidden="true">🎅</div>
+    <h1 id="welcomeTitle">Merry Christmas!</h1>
+    <p id="welcomeText">What should we call you?</p>
+    <form id="welcomeForm" autocomplete="off">
+      <input id="welcomeName" maxlength="14" placeholder="Your name" aria-label="Your name">
+      <p class="w-err" id="welcomeErr" role="alert"></p>
+      <button class="btn w-btn" type="submit">Continue</button>
+      <button class="btn ghost small" type="button" id="welcomeSkip">Skip for now</button>
+    </form>
+    <button class="btn w-btn play" id="welcomePlay" type="button">PLAY NOW</button>
+    <button class="btn ghost small" id="changeName" type="button">Not you? Change name</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="brand-wrap">
+    <div class="brand">🎄 <span>Christmas Game World</span></div>
+    <span class="creator creator-sm">Made By Bishal Mahal</span>
+  </div>
+  <div class="controls">
+    <label class="nick">
+      <span class="sr">Your name</span>
+      <input id="nickname" maxlength="14" placeholder="Your name" autocomplete="off">
+    </label>
+    <button id="musicBtn" class="pill" aria-pressed="false" title="Background music on/off">🎵 Music OFF</button>
+    <input id="volume" type="range" min="0" max="100" value="50" aria-label="Music volume" title="Music volume">
+    <button id="muteBtn" class="icon-btn" aria-label="Mute sound" title="Sound on/off">🔊</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <h1 id="themeTitle">Merry Christmas!</h1>
+      <p id="themeSub">Play free arcade games. No login, no sign-up.</p>
+    </div>
+    <div class="countdown" aria-live="off">
+      <p class="cd-label" id="cdLabel">Days until Christmas</p>
+      <div class="cd-row" id="cdRow">
+        <div><b id="cdD">0</b><small>days</small></div>
+        <div><b id="cdH">0</b><small>hours</small></div>
+        <div><b id="cdM">0</b><small>min</small></div>
+        <div><b id="cdS">0</b><small>sec</small></div>
+      </div>
+    </div>
+    <div class="deco" aria-hidden="true"><span class="santa">🎅</span><span class="tree t1">🎄</span><span class="tree t2">🎄</span></div>
+  </section>
+
+  <section>
+    <h2>Games</h2>
+    <div class="cards">
+      <article class="card game-card">
+        <div class="card-art" aria-hidden="true">🎅🎁</div>
+        <h3>Santa Gift Rush</h3>
+        <p>Slide Santa left and right to catch falling gifts. Dodge the coal!</p>
+        <p class="best-line">Your best: <b id="cardBest">0</b></p>
+        <button class="btn" id="playBtn">Play now</button>
+      </article>
+      <article class="card">
+        <h3>How to play</h3>
+        <ul class="how">
+          <li>🎁 Gift: +10 points</li>
+          <li>⭐ Golden star: +30 points</li>
+          <li>🪨 Coal: lose a life</li>
+          <li>Move: drag or touch the screen, or use ← → / A D keys</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="wishSection">
+    <h2>Create a Personalised Wish</h2>
+    <div class="card wish">
+      <p>Make a personal greeting link for a friend. They open it, see their name and can start playing.</p>
+      <label for="friendName">Enter Friend's Name</label>
+      <input id="friendName" maxlength="20" placeholder="Enter Friend's Name" autocomplete="off">
+      <div id="siteUrlRow" class="hidden">
+        <label for="siteUrl">Your website address</label>
+        <input id="siteUrl" placeholder="https://yourname.github.io/christmas/" inputmode="url" autocomplete="off">
+        <p class="note">You opened this file from your computer, so friends need the online address of your site.</p>
+      </div>
+      <div class="wish-preview" aria-live="polite">
+        <span id="pvIcon" aria-hidden="true">🎅</span>
+        <b id="pvTitle"></b>
+        <small>Preview: this is what your friend will see</small>
+      </div>
+      <p class="w-err" id="wishErr" role="alert"></p>
+      <button class="btn" id="makeLink" type="button">Create Wish Link</button>
+      <div id="wishResult" class="hidden">
+        <input id="wishLink" readonly aria-label="Wish link">
+        <div class="wish-actions">
+          <button class="btn ghost small" id="copyLink" type="button">Copy link</button>
+          <a class="btn small wa" id="waBtn" target="_blank" rel="noopener">Share on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="boardSection">
+    <h2>Leaderboard</h2>
+    <div class="card">
+      <div class="tabs" id="boardTabs" role="tablist">
+        <button class="tab active" data-d="easy">Easy</button>
+        <button class="tab" data-d="medium">Medium</button>
+        <button class="tab" data-d="hard">Hard</button>
+      </div>
+      <ol class="board" id="boardList"></ol>
+      <p class="note">Scores are saved on this device only. A global anonymous leaderboard can be switched on later.</p>
+      <button class="btn small ghost" id="clearBtn">Clear my scores</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="creator creator-lg">Made By Bishal Mahal</p>
+  <p>Made with ❄️ for everyone. <span id="themeName"></span></p>
+</footer>
+
+<!-- Game screen -->
+<div id="game" class="game hidden" role="dialog" aria-label="Santa Gift Rush">
+  <div class="hud">
+    <div>Score <b id="score">0</b></div>
+    <div>Time <b id="time">0</b></div>
+    <div id="lives" aria-label="Lives"></div>
+    <button class="icon-btn" id="hudMusic" aria-label="Music on/off" title="Music on/off">🎵</button>
+    <button class="icon-btn" id="quitBtn" aria-label="Quit game">✕</button>
+  </div>
+  <canvas id="canvas"></canvas>
+
+  <div class="overlay" id="startPanel">
+    <div class="panel">
+      <h2>Santa Gift Rush</h2>
+      <p class="player" id="startPlayer"></p>
+      <p>Choose your level</p>
+      <div class="levels">
+        <button class="btn lvl" data-d="easy">Easy<small>5 lives, slow gifts</small></button>
+        <button class="btn lvl" data-d="medium">Medium<small>3 lives, faster</small></button>
+        <button class="btn lvl" data-d="hard">Hard<small>3 lives, lots of coal</small></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="endPanel">
+    <div class="panel">
+      <h2 id="endTitle">Time's up!</h2>
+      <p class="player" id="endPlayer"></p>
+      <p class="final">Final score <b id="finalScore">0</b></p>
+      <p id="endMsg"></p>
+      <div class="levels row">
+        <button class="btn" id="againBtn">Play again</button>
+        <button class="btn ghost" id="homeBtn">Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
