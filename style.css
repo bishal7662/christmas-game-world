@@ -1,0 +1,181 @@
+/* Christmas Game World - styles. Theme colours are CSS variables set by data-theme. */
+:root{--bg1:#0b1f3a;--bg2:#12402f;--accent:#e63946;--accent2:#2a9d5c;--gold:#ffd166;--card:rgba(255,255,255,.09);--text:#fff;--muted:#c9d6e8}
+body[data-theme="newyear"]{--bg1:#10092b;--bg2:#2b1055;--accent:#ffbf00;--accent2:#7b5cff;--gold:#ffe27a}
+body[data-theme="valentine"]{--bg1:#3a0a24;--bg2:#6b1038;--accent:#ff4d8d;--accent2:#ff8fb3;--gold:#ffd1e0}
+body[data-theme="halloween"]{--bg1:#140c1f;--bg2:#2d1442;--accent:#ff7a00;--accent2:#7d3cff;--gold:#ffb347}
+body[data-theme="winter"]{--bg1:#0b1f3a;--bg2:#1b4b73;--accent:#4cc9f0;--accent2:#90e0ef;--gold:#e0f7ff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Fredoka',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--text);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;min-height:100%;overflow-x:hidden;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3{font-family:'Mountains of Christmas','Fredoka',cursive;letter-spacing:.5px}
+.sr{position:absolute;left:-9999px}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Lights string */
+.lights{height:22px;display:flex;justify-content:space-around;position:relative;z-index:3}
+.lights i{width:12px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:4px;animation:blink 1.6s infinite}
+.lights i:nth-child(4n+1){background:#ff4d4d;box-shadow:0 0 12px #ff4d4d}
+.lights i:nth-child(4n+2){background:#ffd166;box-shadow:0 0 12px #ffd166;animation-delay:.4s}
+.lights i:nth-child(4n+3){background:#4dd2ff;box-shadow:0 0 12px #4dd2ff;animation-delay:.8s}
+.lights i:nth-child(4n){background:#6eea8a;box-shadow:0 0 12px #6eea8a;animation-delay:1.2s}
+@keyframes blink{50%{opacity:.35}}
+
+/* Snow */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px) rotate(360deg)}}
+
+.top,main,footer{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:12px 16px}
+.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.brand{font-family:'Mountains of Christmas',cursive;font-size:1.8rem}
+.controls{display:flex;gap:8px;align-items:center}
+input{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);border-radius:14px;color:#fff;padding:10px 12px;font:inherit;width:190px}
+input::placeholder{color:var(--muted)}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:1.2rem}
+
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;padding:18px 0 8px;position:relative}
+.hero h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.05;text-shadow:0 3px 0 var(--accent)}
+.hero p{color:var(--muted);margin-top:8px}
+.countdown{background:var(--card);border:2px solid rgba(255,255,255,.18);border-radius:22px;padding:14px;text-align:center;backdrop-filter:blur(6px)}
+.cd-label{font-weight:600;color:var(--gold)!important;margin:0!important}
+.cd-row{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.cd-row div{background:rgba(0,0,0,.28);border-radius:14px;padding:8px 10px;min-width:62px}
+.cd-row b{display:block;font-size:1.7rem}
+.cd-row small{color:var(--muted)}
+.deco{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;font-size:2.6rem;margin-top:-4px}
+.santa{animation:bob 2.4s ease-in-out infinite;font-size:3.4rem}
+.tree.t2{font-size:3.4rem}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+
+h2{font-size:2rem;margin:22px 0 10px;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:2px solid rgba(255,255,255,.16);border-radius:22px;padding:18px;backdrop-filter:blur(6px)}
+.card h3{font-size:1.6rem;margin-bottom:6px}
+.card p{color:var(--muted)}
+.game-card{border-color:var(--accent);box-shadow:0 0 24px -6px var(--accent)}
+.card-art{font-size:3.4rem;margin-bottom:6px}
+.best-line{margin:10px 0}
+.how{list-style:none;padding:0;display:grid;gap:8px;color:var(--muted)}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:12px 20px;font-size:1.05rem;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.3);transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.btn.ghost{background:transparent;border:2px solid rgba(255,255,255,.4);box-shadow:none}
+.btn.small{padding:8px 14px;font-size:.9rem;margin-top:10px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;padding:10px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:transparent;color:#fff;font-weight:600}
+.tab.active{background:var(--accent2);border-color:var(--accent2)}
+.board{padding-left:0;list-style:none;display:grid;gap:6px;counter-reset:r}
+.board li{display:flex;gap:10px;background:rgba(0,0,0,.25);border-radius:12px;padding:10px 12px;counter-increment:r}
+.board li::before{content:counter(r);width:1.6em;color:var(--gold);font-weight:700}
+.board li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board li.empty::before{content:""}
+.note{font-size:.85rem;margin-top:10px}
+footer{text-align:center;color:var(--muted);padding-bottom:30px}
+
+/* Game screen */
+.hidden{display:none!important}
+.game{position:fixed;inset:0;z-index:20;background:linear-gradient(#0a1a33,#18466b);display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.hud{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:8px 12px;font-size:1.1rem;background:rgba(0,0,0,.35)}
+.hud b{color:var(--gold);font-size:1.3rem}
+#lives{letter-spacing:2px}
+#canvas{flex:1;width:100%;display:block;touch-action:none;cursor:ew-resize;min-height:0}
+.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,12,30,.7);padding:16px}
+.panel{background:linear-gradient(160deg,var(--bg1),var(--bg2));border:3px solid var(--accent);border-radius:24px;padding:22px;max-width:420px;width:100%;text-align:center;animation:pop .3s}
+.panel h2{margin:0 0 6px}
+.final{font-size:1.3rem;margin:8px 0}
+.final b{font-size:2.6rem;color:var(--gold);display:block}
+.levels{display:grid;gap:10px;margin-top:14px}
+.levels.row{grid-template-columns:1fr 1fr}
+.lvl small{display:block;font-weight:400;opacity:.85}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+
+@media(max-width:640px){.hero{grid-template-columns:1fr}.brand{font-size:1.5rem}input{width:150px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- 10. Welcome screen ---------- */
+.welcome {
+  position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
+  padding: 20px; overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--glow) 0%, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, var(--accent2) 0%, transparent 50%),
+    linear-gradient(165deg, var(--bg1), var(--bg2));
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.welcome.leaving { opacity: 0; transform: scale(1.06); pointer-events: none; }
+.w-sky span { position: absolute; bottom: -60px; font-size: 2rem; opacity: 0.7; animation: w-rise 9s linear infinite; }
+.w-sky span:nth-child(1) { left: 6%; }
+.w-sky span:nth-child(2) { left: 20%; animation-delay: -3s; font-size: 1.6rem; }
+.w-sky span:nth-child(3) { left: 34%; animation-delay: -6s; }
+.w-sky span:nth-child(4) { left: 52%; animation-delay: -1.5s; font-size: 2.4rem; }
+.w-sky span:nth-child(5) { left: 68%; animation-delay: -4.5s; }
+.w-sky span:nth-child(6) { left: 82%; animation-delay: -7.5s; font-size: 1.7rem; }
+.w-sky span:nth-child(7) { left: 93%; animation-delay: -2.2s; }
+@keyframes w-rise { to { transform: translateY(-115vh) rotate(25deg); } }
+
+.w-card {
+  position: relative; width: 100%; max-width: 440px; padding: 28px 22px; text-align: center; border-radius: 30px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05));
+  border: 3px solid var(--gold); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 50px -8px var(--accent), 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: panel-pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.w-icon { font-size: 5rem; line-height: 1; animation: santa-bob 2.6s ease-in-out infinite; filter: drop-shadow(0 0 22px rgba(255, 209, 102, 0.6)); }
+.w-card h1 {
+  margin: 10px 0 6px; font-size: clamp(2rem, 9vw, 3.2rem); overflow-wrap: anywhere;
+  background: linear-gradient(180deg, #fff 25%, var(--gold) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 var(--accent-dark));
+}
+.w-card p { color: var(--muted); font-size: 1.1rem; }
+.w-card input { width: 100%; margin-top: 14px; text-align: center; font-size: 1.2rem; }
+.w-err { min-height: 1.3em; margin: 6px 0 2px; color: #ffb3bb !important; font-size: 0.95rem !important; }
+.btn.w-btn { width: 100%; margin-top: 10px; }
+.btn.play { font-size: 1.5rem; padding: 16px; margin-top: 18px; letter-spacing: 2px; animation: play-pulse 1.8s ease-in-out infinite; }
+@keyframes play-pulse { 50% { transform: scale(1.04); filter: brightness(1.15); } }
+.w-card .btn.small { margin-top: 14px; }
+
+.panel .player { color: var(--gold); font-weight: 600; font-size: 1.1rem; margin-bottom: 4px; overflow-wrap: anywhere; }
+
+/* ---------- 11. Wish-link maker ---------- */
+.wish label { display: block; margin-top: 12px; font-weight: 600; color: var(--gold); }
+.wish input { width: 100%; margin: 6px 0 4px; }
+.wish #makeLink { margin-top: 8px; }
+.wish #wishResult { margin-top: 16px; }
+.wish-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.wish-actions .btn.small { margin-top: 4px; }
+.btn.wa { text-decoration: none; background: linear-gradient(180deg, #3ddc84, #1faa59); box-shadow: 0 5px 0 #14753c, 0 10px 18px rgba(0, 0, 0, 0.3); }
+
+/* ---------- 12. Creator watermark (fixed golds so it stays visible on every theme) ---------- */
+.creator {
+  display: inline-block; font-family: 'Mountains of Christmas', 'Fredoka', cursive; font-weight: 700;
+  background: linear-gradient(100deg, #b8860b 0%, #ffd700 25%, #fff6c2 50%, #ffd700 75%, #b8860b 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.55)) drop-shadow(0 1px 0 rgba(0, 0, 0, 0.5));
+  animation: creator-shine 5s ease-in-out infinite;
+}
+@keyframes creator-shine { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
+.brand-wrap { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
+.creator-sm { font-size: 1.05rem; margin: 2px 0 0 4px; letter-spacing: 0.5px; }
+footer .creator-lg { font-size: clamp(1.8rem, 7vw, 2.8rem); margin: 0 0 10px; padding: 6px 22px; letter-spacing: 1px; }
+footer p.creator-lg { color: transparent; }
+footer .creator-lg { position: relative; border-top: 2px solid rgba(255, 215, 0, 0.5); border-bottom: 2px solid rgba(255, 215, 0, 0.5); }
+@media (max-width: 720px) { .brand-wrap { align-items: center; } .creator-sm { margin-left: 0; } }
+
+/* ---------- 13. Fireworks and wish preview ---------- */
+#fireworks { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+.wish-preview { margin-top: 16px; padding: 14px; border-radius: 18px; text-align: center; background: rgba(0, 0, 0, 0.28); border: 2px dashed var(--gold); }
+.wish-preview #pvIcon { display: block; font-size: 2.4rem; }
+.wish-preview #pvTitle { display: block; font-family: 'Mountains of Christmas', 'Fredoka', cursive; font-size: 1.7rem; color: var(--gold); overflow-wrap: anywhere; }
+.wish-preview small { display: block; color: var(--muted); margin-top: 4px; }
+.wish #wishLink { margin-top: 12px; }
+
+/* ---------- 14. Music controls ---------- */
+.controls { flex-wrap: wrap; justify-content: flex-end; }
+.pill { height: 44px; padding: 0 14px; border-radius: 22px; font: inherit; font-weight: 600; color: var(--snow); background: rgba(255, 255, 255, 0.1); border: 2px solid var(--card-border); white-space: nowrap; transition: background 0.2s; }
+.pill[aria-pressed="true"] { background: var(--accent); border-color: var(--gold); box-shadow: 0 0 14px -2px var(--accent); }
+input[type="range"] { width: 90px; padding: 0; border: 0; background: none; accent-color: var(--gold); height: 44px; }
+@media (max-width: 720px) { .controls { justify-content: center; } }
