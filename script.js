@@ -413,6 +413,27 @@ function init() {
   if (wishName) $('wishSection').classList.add('hidden');   // friends who open a wish link do not see the creator tool
   $('friendName').addEventListener('keydown', e => { if (e.key === 'Enter') makeWish(); });
   $('copyLink').addEventListener('click', copyWish);
+   $('shareFriendsBtn').addEventListener('click', async () => {
+  const url = $('wishLink').value;
+  if (!url) return;
+
+  const shareData = {
+    title: 'Christmas Game World',
+    text: '🎄 Check out this personalised Christmas greeting!',
+    url: url
+  };
+
+  if (navigator.share) {
+    try {
+      await navigator.share(shareData);
+    } catch (error) {
+      if (error.name !== 'AbortError') alert('Unable to share. Please copy the link instead.');
+    }
+  } else {
+    copyWish();
+    alert('Your wish link is copied. You can now share it with your friends!');
+  }
+});
 
   // a visitor who opens a wish link and has no saved name plays under that name
   if (wishName && !store.get('cgw_nick', '')) { store.set('cgw_nick', wishName); $('nickname').value = wishName; }
